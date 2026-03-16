@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Founder's Toolkit</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; border-radius: 5px; padding: 20px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #5cb85c; color: white; border: none; padding: 10px 15px; cursor: pointer; }
+        button:hover { background-color: #4cae4c; }
+        .summary { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Founder's Toolkit</h1>
+        <form id="feedbackForm">
+            <label for="problemStatement">Business Problem Statement:</label>
+            <textarea id="problemStatement" required></textarea>
+            <label for="stakeholder1">Stakeholder 1 Feedback:</label>
+            <textarea id="stakeholder1" required></textarea>
+            <label for="stakeholder2">Stakeholder 2 Feedback:</label>
+            <textarea id="stakeholder2" required></textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <div class="summary" id="summary" style="display:none;">
+            <h2>Feedback Summary</h2>
+            <p><strong>Business Problem:</strong> <span id="problemSummary"></span></p>
+            <p><strong>Stakeholder 1 Feedback:</strong> <span id="stakeholder1Summary"></span></p>
+            <p><strong>Stakeholder 2 Feedback:</strong> <span id="stakeholder2Summary"></span></p>
+            <button id="exportBtn">Export Feedback</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('feedbackForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('problemSummary').textContent = document.getElementById('problemStatement').value;
+            document.getElementById('stakeholder1Summary').textContent = document.getElementById('stakeholder1').value;
+            document.getElementById('stakeholder2Summary').textContent = document.getElementById('stakeholder2').value;
+            document.getElementById('summary').style.display = 'block';
+            this.reset();
+        };
+        document.getElementById('exportBtn').onclick = function() {
+            const problem = document.getElementById('problemSummary').textContent;
+            const feedback1 = document.getElementById('stakeholder1Summary').textContent;
+            const feedback2 = document.getElementById('stakeholder2Summary').textContent;
+            const data = `Business Problem: ${problem}\nStakeholder 1 Feedback: ${feedback1}\nStakeholder 2 Feedback: ${feedback2}`;
+            const blob = new Blob([data], {type: 'text/plain'});
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = 'feedback.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+    </script>
+</body>
+</html>
